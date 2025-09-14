@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria - KSBold</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="../index.html"><h2>KSBold</h2></a>
+                </div>
+                <ul class="nav-menu" id="nav-menu">
+                    <li class="nav-item">
+                        <a href="../index.html" class="nav-link" data-pt="Início" data-en="Home">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../index.html#services" class="nav-link" data-pt="Serviços" data-en="Services">Serviços</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="products.html" class="nav-link" data-pt="Produtos" data-en="Products">Produtos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="../index.html#team" class="nav-link" data-pt="Equipe" data-en="Team">Equipe</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link" data-pt="Contato" data-en="Contact">Contato</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="tracking.html" class="nav-link" data-pt="Rastreio" data-en="Tracking">Rastreio</a>
+                    </li>
+                </ul>
+                <div class="nav-extras">
+                    <div class="language-selector">
+                        <button id="lang-toggle" class="lang-btn">
+                            <span id="current-lang">PT</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="lang-dropdown" id="lang-dropdown">
+                            <button data-lang="pt">Português</button>
+                            <button data-lang="en">English</button>
+                        </div>
+                    </div>
+                    <div class="hamburger" id="hamburger">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 data-pt="Nossa Galeria" data-en="Our Gallery">Nossa Galeria</h1>
+            <p data-pt="Explore nossos trabalhos anteriores e inspire-se com nossas criações" data-en="Explore our previous work and get inspired by our creations">
+                Explore nossos trabalhos anteriores e inspire-se com nossas criações
+            </p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <div class="container">
+            <!-- Filter Buttons -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all" data-pt="Todos" data-en="All">Todos</button>
+                <button class="filter-btn" data-filter="baby-feet" data-pt="Pezinhos" data-en="Footprints">Pezinhos</button>
+                <button class="filter-btn" data-filter="frames" data-pt="Quadros" data-en="Frames">Quadros</button>
+                <button class="filter-btn" data-filter="photos" data-pt="Fotos" data-en="Photos">Fotos</button>
+                <button class="filter-btn" data-filter="articles" data-pt="Artigos" data-en="Articles">Artigos</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid">
+                <!-- Baby Feet Works -->
+                <div class="gallery-item" data-category="baby-feet">
+                    <div class="gallery-image">
+                        <img src="../images/baby_feet_1.jpg" alt="Pezinhos Artísticos 1">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3 data-pt="Pezinhos Artísticos" data-en="Artistic Footprints">Pezinhos Artísticos</h3>
+                                <p data-pt="Edição especial com efeitos únicos" data-en="Special edition with unique effects">Edição especial com efeitos únicos</p>
+                            </div>
+                            <button class="gallery-btn" onclick="openLightbox('../images/baby_feet_1.jpg')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="baby-feet">
+                    <div class="gallery-image">
+                        <img src="../images/baby_feet_1.jpg" alt="Pezinhos Artísticos 2">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3 data-pt="Pezinhos com Coração" data-en="Heart Footprints">Pezinhos com Coração</h3>
+                                <p data-pt="Design romântico e delicado" data-en="Romantic and delicate design">Design romântico e delicado</p>
+                            </div>
+                            <button class="gallery-btn" onclick="openLightbox('../images/baby_feet_1.jpg')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frames Works -->
+                <div class="gallery-item" data-category="frames">
+                    <div class="gallery-image">
+                        <img src="../images/custom_frame_1.png" alt="Quadro Personalizado 1">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3 data-pt="Quadro Família" data-en="Family Frame">Quadro Família</h3>
+                                <p data-pt="Design exclusivo para família" data-en="Exclusive design for family">Design exclusivo para família</p>
+                            </div>
+                            <button class="gallery-btn" onclick="openLightbox('../images/custom_frame_1.png')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="frames">
+                    <div class="gallery-image">
+                        <img src="../images/custom_frame_1.png" alt="Quadro Personalizado 2">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3 data-pt="Quadro Casal" data-en="Couple Frame">Quadro Casal</h3>
+                                <p data-pt="Momento especial eternizado" data-en="Special moment eternalized">Momento especial eternizado</p>
+                            </div>
+                            <button class="gallery-btn" onclick="openLightbox('../images/custom_frame_1.png')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photos Works -->
+                <div class="gallery-item" data-category="photos">
+                    <div class="gallery-image">
+                        <img src="../images/full_photo_custom_1.jpg" alt="Foto Personalizada 1">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3 data-pt="Foto Artística" data-en="Artistic Photo">Foto Artística</h3>
+                                <p data-pt="Composição artística completa" data-en="Complete artistic composition">Composição artística completa</p>
+                            </div>
+                            <button class="gallery-btn" onclick="openLightbox('../images/full_photo_custom_1.jpg')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="photos">
+                    <div class="gallery-image">
+                        <img src="../images/full_photo_custom_1.jpg" alt="Foto Personalizada 2">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3 data-pt="Retrato Especial" data-en="Special Portrait">Retrato Especial</h3>
+                                <p data-pt="Edição profissional única" data-en="Unique professional editing">Edição profissional única</p>
+                            </div>
+                            <button class="gallery-btn" onclick="openLightbox('../images/full_photo_custom_1.jpg')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Articles Works -->
+                <div class="gallery-item" data-category="articles">
+                    <div class="gallery-image">
+                        <img src="../images/baby_articles_1.jpg" alt="Artigos para Bebê 1">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3 data-pt="Kit Bebê" data-en="Baby Kit">Kit Bebê</h3>
+                                <p data-pt="Conjunto completo personalizado" data-en="Complete personalized set">Conjunto completo personalizado</p>
+                            </div>
+                            <button class="gallery-btn" onclick="openLightbox('../images/baby_articles_1.jpg')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="articles">
+                    <div class="gallery-image">
+                        <img src="../images/adult_articles_1.webp" alt="Artigos para Adultos 1">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3 data-pt="Produtos Adultos" data-en="Adult Products">Produtos Adultos</h3>
+                                <p data-pt="Artigos personalizados únicos" data-en="Unique personalized articles">Artigos personalizados únicos</p>
+                            </div>
+                            <button class="gallery-btn" onclick="openLightbox('../images/adult_articles_1.webp')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- More gallery items -->
+                <div class="gallery-item" data-category="baby-feet">
+                    <div class="gallery-image">
+                        <img src="../images/baby_feet_1.jpg" alt="Pezinhos Artísticos 3">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3 data-pt="Pezinhos Vintage" data-en="Vintage Footprints">Pezinhos Vintage</h3>
+                                <p data-pt="Estilo clássico e elegante" data-en="Classic and elegant style">Estilo clássico e elegante</p>
+                            </div>
+                            <button class="gallery-btn" onclick="openLightbox('../images/baby_feet_1.jpg')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="frames">
+                    <div class="gallery-image">
+                        <img src="../images/custom_frame_1.png" alt="Quadro Personalizado 3">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3 data-pt="Quadro Bebê" data-en="Baby Frame">Quadro Bebê</h3>
+                                <p data-pt="Memória especial do nascimento" data-en="Special birth memory">Memória especial do nascimento</p>
+                            </div>
+                            <button class="gallery-btn" onclick="openLightbox('../images/custom_frame_1.png')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="photos">
+                    <div class="gallery-image">
+                        <img src="../images/full_photo_custom_1.jpg" alt="Foto Personalizada 3">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3 data-pt="Sessão Família" data-en="Family Session">Sessão Família</h3>
+                                <p data-pt="Momentos únicos capturados" data-en="Unique moments captured">Momentos únicos capturados</p>
+                            </div>
+                            <button class="gallery-btn" onclick="openLightbox('../images/full_photo_custom_1.jpg')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="articles">
+                    <div class="gallery-image">
+                        <img src="../images/baby_articles_1.jpg" alt="Artigos para Bebê 2">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h3 data-pt="Acessórios Bebê" data-en="Baby Accessories">Acessórios Bebê</h3>
+                                <p data-pt="Produtos únicos e especiais" data-en="Unique and special products">Produtos únicos e especiais</p>
+                            </div>
+                            <button class="gallery-btn" onclick="openLightbox('../images/baby_articles_1.jpg')">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-content">
+            <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+            <img id="lightbox-image" src="" alt="Imagem ampliada">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <h3>KSBold</h3>
+                        <p data-pt="Criatividade que transforma momentos especiais em memórias eternas" data-en="Creativity that transforms special moments into eternal memories">
+                            Criatividade que transforma momentos especiais em memórias eternas
+                        </p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 data-pt="Links Rápidos" data-en="Quick Links">Links Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="../index.html" data-pt="Início" data-en="Home">Início</a></li>
+                        <li><a href="../index.html#services" data-pt="Serviços" data-en="Services">Serviços</a></li>
+                        <li><a href="products.html" data-pt="Produtos" data-en="Products">Produtos</a></li>
+                        <li><a href="gallery.html" data-pt="Galeria" data-en="Gallery">Galeria</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-pt="Contato" data-en="Contact">Contato</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone"></i> +258 123 456 789</li>
+                        <li><i class="fas fa-envelope"></i> info@ksbold.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Maputo, Moçambique</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-pt="Redes Sociais" data-en="Social Media">Redes Sociais</h4>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 KSBold. <span data-pt="Todos os direitos reservados." data-en="All rights reserved.">Todos os direitos reservados.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/+258123456789" target="_blank" class="whatsapp-btn">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
+

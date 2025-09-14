@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - KSBold</title>
+    <link rel="stylesheet" href="checkout/checkout.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <h2>KS Bold</h2>
+                    </a>
+                </div>
+                <div class="nav-extras">
+                    <div class="language-selector">
+                        <button id="lang-toggle" class="lang-btn">
+                            <span id="current-lang">PT</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="lang-dropdown" id="lang-dropdown">
+                            <button data-lang="pt">Português</button>
+                            <button data-lang="en">English</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Checkout Container -->
+    <div class="checkout-container">
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-step active">
+                <div class="step-number">1</div>
+                <span data-pt="Informações" data-en="Information">Informações</span>
+            </div>
+            <div class="progress-step">
+                <div class="step-number">2</div>
+                <span data-pt="Pagamento" data-en="Payment">Pagamento</span>
+            </div>
+            <div class="progress-step">
+                <div class="step-number">3</div>
+                <span data-pt="Confirmação" data-en="Confirmation">Confirmação</span>
+            </div>
+        </div>
+
+        <div class="checkout-content">
+            <!-- Left Column - Forms -->
+            <div class="checkout-forms">
+                <!-- Step 1: Customer Information -->
+                <div class="checkout-step active" id="step-1">
+                    <h2 data-pt="Informações do Cliente" data-en="Customer Information">Informações do Cliente</h2>
+
+                    <form id="customer-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="first-name" data-pt="Nome" data-en="First Name">Nome</label>
+                                <input type="text" id="first-name" name="first-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="last-name" data-pt="Sobrenome" data-en="Last Name">Sobrenome</label>
+                                <input type="text" id="last-name" name="last-name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" data-pt="Email" data-en="Email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone" data-pt="Telefone" data-en="Phone">Telefone</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address" data-pt="Endereço" data-en="Address">Endereço</label>
+                            <input type="text" id="address" name="address" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city" data-pt="Cidade" data-en="City">Cidade</label>
+                                <input type="text" id="city" name="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="postal-code" data-pt="Código Postal" data-en="Postal Code">Código
+                                    Postal</label>
+                                <input type="text" id="postal-code" name="postal-code">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="special-instructions" data-pt="Instruções Especiais"
+                                data-en="Special Instructions">Instruções Especiais</label>
+                            <textarea id="special-instructions" name="special-instructions" rows="3"
+                                placeholder="Detalhes adicionais sobre seu pedido..."></textarea>
+                        </div>
+
+                        <button type="button" class="btn btn-primary next-step" onclick="nextStep()">
+                            <span data-pt="Continuar para Pagamento" data-en="Continue to Payment">Continuar para
+                                Pagamento</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Step 2: Payment Method -->
+                <div class="checkout-step" id="step-2">
+                    <h2 data-pt="Método de Pagamento" data-en="Payment Method">Método de Pagamento</h2>
+
+                    <div class="payment-methods">
+                        <div class="payment-option" data-method="mpesa">
+                            <input type="radio" id="mpesa" name="payment-method" value="mpesa">
+                            <label for="mpesa">
+                                <div class="payment-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div class="payment-info">
+                                    <h3>M-Pesa</h3>
+                                    <p data-pt="Pagamento móvel seguro" data-en="Secure mobile payment">Pagamento móvel
+                                        seguro</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="payment-option" data-method="emola">
+                            <input type="radio" id="emola" name="payment-method" value="emola">
+                            <label for="emola">
+                                <div class="payment-icon">
+                                    <i class="fas fa-wallet"></i>
+                                </div>
+                                <div class="payment-info">
+                                    <h3>E-Mola</h3>
+                                    <p data-pt="Carteira digital" data-en="Digital wallet">Carteira digital</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="payment-option" data-method="mkesh">
+                            <input type="radio" id="mkesh" name="payment-method" value="mkesh">
+                            <label for="mkesh">
+                                <div class="payment-icon">
+                                    <i class="fas fa-coins"></i>
+                                </div>
+                                <div class="payment-info">
+                                    <h3>Mkesh</h3>
+                                    <p data-pt="Pagamento instantâneo" data-en="Instant payment">Pagamento instantâneo
+                                    </p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="payment-option" data-method="paypal">
+                            <input type="radio" id="paypal" name="payment-method" value="paypal">
+                            <label for="paypal">
+                                <div class="payment-icon">
+                                    <i class="fab fa-paypal"></i>
+                                </div>
+                                <div class="payment-info">
+                                    <h3>PayPal</h3>
+                                    <p data-pt="Pagamento internacional" data-en="International payment">Pagamento
+                                        internacional</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="payment-option" data-method="bank">
+                            <input type="radio" id="bank" name="payment-method" value="bank">
+                            <label for="bank">
+                                <div class="payment-icon">
+                                    <i class="fas fa-university"></i>
+                                </div>
+                                <div class="payment-info">
+                                    <h3 data-pt="Transferência Bancária" data-en="Bank Transfer">Transferência Bancária
+                                    </h3>
+                                    <p data-pt="Transferência direta" data-en="Direct transfer">Transferência direta</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="payment-option" data-method="card">
+                            <input type="radio" id="card" name="payment-method" value="card">
+                            <label for="card">
+                                <div class="payment-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <div class="payment-info">
+                                    <h3 data-pt="Cartão de Crédito/Débito" data-en="Credit/Debit Card">Cartão de
+                                        Crédito/Débito</h3>
+                                    <p data-pt="Visa, Mastercard" data-en="Visa, Mastercard">Visa, Mastercard</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Payment Details Form -->
+                    <div class="payment-details" id="payment-details" style="display: none;">
+                        <!-- Card Payment Form -->
+                        <div class="payment-form" id="card-form" style="display: none;">
+                            <h3 data-pt="Detalhes do Cartão" data-en="Card Details">Detalhes do Cartão</h3>
+                            <div class="form-group">
+                                <label for="card-number" data-pt="Número do Cartão" data-en="Card Number">Número do
+                                    Cartão</label>
+                                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiry" data-pt="Validade" data-en="Expiry">Validade</label>
+                                    <input type="text" id="expiry" placeholder="MM/AA" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv" data-pt="CVV" data-en="CVV">CVV</label>
+                                    <input type="text" id="cvv" placeholder="123" maxlength="4">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mobile Payment Form -->
+                        <div class="payment-form" id="mobile-form" style="display: none;">
+                            <h3 data-pt="Número de Telefone" data-en="Phone Number">Número de Telefone</h3>
+                            <div class="form-group">
+                                <label for="mobile-number" data-pt="Número" data-en="Number">Número</label>
+                                <input type="tel" id="mobile-number" placeholder="+258 XX XXX XXXX">
+                            </div>
+                        </div>
+
+                        <!-- Bank Transfer Form -->
+                        <div class="payment-form" id="bank-form" style="display: none;">
+                            <h3 data-pt="Informações Bancárias" data-en="Bank Information">Informações Bancárias</h3>
+                            <div class="bank-details">
+                                <p><strong data-pt="Banco:" data-en="Bank:">Banco:</strong> Millennium BIM</p>
+                                <p><strong data-pt="Conta:" data-en="Account:">Conta:</strong> 0001234567890</p>
+                                <p><strong data-pt="IBAN:" data-en="IBAN:">IBAN:</strong> MZ59 0001 0000 1234 5678 9012
+                                </p>
+                                <p><strong data-pt="Referência:" data-en="Reference:">Referência:</strong> <span
+                                        id="bank-reference">KSB-2024-001</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-buttons">
+                        <button type="button" class="btn btn-secondary prev-step" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i>
+                            <span data-pt="Voltar" data-en="Back">Voltar</span>
+                        </button>
+                        <button type="button" class="btn btn-primary next-step" onclick="nextStep()">
+                            <span data-pt="Revisar Pedido" data-en="Review Order">Revisar Pedido</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Order Review -->
+                <div class="checkout-step" id="step-3">
+                    <h2 data-pt="Revisar Pedido" data-en="Review Order">Revisar Pedido</h2>
+
+                    <div class="order-review">
+                        <div class="review-section">
+                            <h3 data-pt="Informações de Entrega" data-en="Delivery Information">Informações de Entrega
+                            </h3>
+                            <div class="review-content" id="delivery-review">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="review-section">
+                            <h3 data-pt="Método de Pagamento" data-en="Payment Method">Método de Pagamento</h3>
+                            <div class="review-content" id="payment-review">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="review-section">
+                            <h3 data-pt="Resumo do Pedido" data-en="Order Summary">Resumo do Pedido</h3>
+                            <div class="review-content" id="order-summary-review">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="terms-agreement">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="terms-agreement" required>
+                            <span class="checkmark"></span>
+                            <span data-pt="Concordo com os termos e condições"
+                                data-en="I agree to the terms and conditions">Concordo com os termos e condições</span>
+                        </label>
+                    </div>
+
+                    <div class="step-buttons">
+                        <button type="button" class="btn btn-secondary prev-step" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i>
+                            <span data-pt="Voltar" data-en="Back">Voltar</span>
+                        </button>
+                        <button type="button" class="btn btn-success" id="place-order" onclick="placeOrder()">
+                            <i class="fas fa-check"></i>
+                            <span data-pt="Finalizar Pedido" data-en="Place Order">Finalizar Pedido</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Order Summary -->
+            <div class="order-summary">
+                <h3 data-pt="Resumo do Pedido" data-en="Order Summary">Resumo do Pedido</h3>
+
+                <div class="order-items">
+                    <div class="order-item">
+                        <div class="item-image">
+                            <img src="images/baby_feet_1.jpg" alt="Edição de Pezinhos">
+                        </div>
+                        <div class="item-details">
+                            <h4 data-pt="Edição de Pezinhos de Bebê" data-en="Baby Footprint Editing">Edição de Pezinhos
+                                de Bebê</h4>
+                            <p data-pt="Edição artística personalizada" data-en="Custom artistic editing">Edição
+                                artística personalizada</p>
+                            <div class="item-quantity">
+                                <span data-pt="Quantidade:" data-en="Quantity:">Quantidade:</span> 1
+                            </div>
+                        </div>
+                        <div class="item-price">500 MT</div>
+                    </div>
+                </div>
+
+                <div class="order-totals">
+                    <div class="total-line">
+                        <span data-pt="Subtotal:" data-en="Subtotal:">Subtotal:</span>
+                        <span>500 MT</span>
+                    </div>
+                    <div class="total-line">
+                        <span data-pt="Entrega:" data-en="Delivery:">Entrega:</span>
+                        <span data-pt="Grátis" data-en="Free">Grátis</span>
+                    </div>
+                    <div class="total-line">
+                        <span data-pt="Taxa de Processamento:" data-en="Processing Fee:">Taxa de Processamento:</span>
+                        <span>25 MT</span>
+                    </div>
+                    <div class="total-line total">
+                        <span data-pt="Total:" data-en="Total:">Total:</span>
+                        <span>525 MT</span>
+                    </div>
+                </div>
+
+                <div class="security-badges">
+                    <div class="security-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span data-pt="Pagamento Seguro" data-en="Secure Payment">Pagamento Seguro</span>
+                    </div>
+                    <div class="security-badge">
+                        <i class="fas fa-lock"></i>
+                        <span data-pt="SSL Criptografado" data-en="SSL Encrypted">SSL Criptografado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p data-pt="Processando seu pedido..." data-en="Processing your order...">Processando seu pedido...</p>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/+258123456789" target="_blank" class="whatsapp-btn">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script src="checkout/checkout.js"></script>
+</body>
+
+</html>
